@@ -25,8 +25,7 @@ export interface AppContext {
   hub: RealtimeHub;
 }
 
-export async function buildApp(): Promise<AppContext> {
-  const app = Fastify({ logger: false });
+export async function configureApp(app: FastifyInstance): Promise<{ app: FastifyInstance; store: DemoStore; hub: RealtimeHub }> {
   const hub = new RealtimeHub();
   const store = new DemoStore(hub);
 
@@ -327,4 +326,9 @@ export async function buildApp(): Promise<AppContext> {
   });
 
   return { app, store, hub };
+}
+
+export async function buildApp(): Promise<AppContext> {
+  const app = Fastify({ logger: false });
+  return configureApp(app);
 }
