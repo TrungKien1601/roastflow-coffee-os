@@ -80,6 +80,14 @@ export async function buildApp(): Promise<AppContext> {
     });
   });
 
+  app.get('/', async () => ({
+    service: 'RoastFlow Coffee Ordering & Live Kitchen OS API',
+    status: 'ok',
+    docs: '/docs',
+    health: '/health',
+    bootstrap: '/api/v1/bootstrap',
+  }));
+
   app.get('/health', async () => ({
     status: 'ok',
     mode: isSupabaseConfigured() ? 'supabase' : 'sandbox_memory',
