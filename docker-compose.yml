@@ -1,0 +1,31 @@
+services:
+  api:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @roastflow/shared build && pnpm --filter @roastflow/api dev"
+    ports:
+      - "4000:4000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - .:/app
+      - api_node_modules:/app/node_modules
+
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    depends_on:
+      - api
+    environment:
+      - API_INTERNAL_URL=http://api:4000
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile=false && pnpm --filter @roastflow/shared build && pnpm --filter @roastflow/web dev"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - web_node_modules:/app/node_modules
+
+volumes:
+  api_node_modules:
+  web_node_modules:

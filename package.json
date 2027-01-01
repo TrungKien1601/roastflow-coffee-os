@@ -1,0 +1,19 @@
+{
+  "name": "roastflow-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @roastflow/api --filter @roastflow/web dev",
+    "dev:api": "pnpm --filter @roastflow/api dev",
+    "dev:web": "pnpm --filter @roastflow/web dev",
+    "build": "pnpm --filter @roastflow/shared build && pnpm --filter @roastflow/api build && pnpm --filter @roastflow/web build",
+    "typecheck": "pnpm --filter @roastflow/shared typecheck && pnpm --filter @roastflow/api typecheck && pnpm --filter @roastflow/web typecheck",
+    "test": "pnpm --filter @roastflow/shared test && pnpm --filter @roastflow/api test",
+    "test:e2e": "playwright test",
+    "lint": "pnpm -r --if-present lint"
+  }
+}
