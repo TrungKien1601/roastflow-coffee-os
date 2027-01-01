@@ -1,7 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "installCommand": "cd ../.. && pnpm install --no-frozen-lockfile",
-  "buildCommand": "cd ../.. && pnpm --filter @roastflow/shared build && pnpm --filter @roastflow/web build",
-  "outputDirectory": ".next"
+  "framework": "nextjs"
 }
