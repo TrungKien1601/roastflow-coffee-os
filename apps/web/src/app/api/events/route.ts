@@ -1,8 +1,9 @@
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 export async function GET(req: Request) {
-  const apiBase = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
+  const apiBase = (process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000').replace(/\/+$/, '');
   const upstream = await fetch(`${apiBase}/api/v1/events`, {
     headers: { Accept: 'text/event-stream' },
     signal: req.signal,

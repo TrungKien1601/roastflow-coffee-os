@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const apiBase = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
+const apiBase = (process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000').replace(/\/+$/, '');
 
 const nextConfig = {
   transpilePackages: ['@roastflow/shared'],

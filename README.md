@@ -51,6 +51,15 @@ pnpm dev
 - **Admin & White-Label Studio:** `http://localhost:3000/admin`
 - **OpenAPI Swagger Docs:** `http://localhost:3000/api-docs` (or `http://localhost:4000/docs`)
 
+## Free Live Deploy (Render + Vercel — No Credit Card)
+
+This monorepo ships with [`render.yaml`](render.yaml) (Fastify API on Render Free Tier) and [`apps/web/vercel.json`](apps/web/vercel.json) (Next.js 15 frontend on Vercel Hobby):
+
+1. Deploy API via Blueprint: https://render.com/deploy?repo=https://github.com/TrungKien1601/roastflow-coffee-os
+2. Import repo on Vercel with **Root Directory = `apps/web`** and set `API_INTERNAL_URL` to your Render API URL.
+
+See full step-by-step instructions in [`docs/DEPLOY_VERCEL_RENDER.md`](docs/DEPLOY_VERCEL_RENDER.md).
+
 ## Connecting Supabase Production
 
 1. Create a Supabase project and run `supabase/migrations/0001_initial_schema.sql`, `0002_rls_and_rpcs.sql`, and `supabase/seed/seed.sql`.
