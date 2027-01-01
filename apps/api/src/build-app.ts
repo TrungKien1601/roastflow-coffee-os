@@ -56,13 +56,17 @@ export async function configureApp(app: FastifyInstance): Promise<{ app: Fastify
     },
   });
 
-  await app.register(swaggerUi, {
-    routePrefix: '/docs',
-    uiConfig: {
-      docExpansion: 'list',
-      deepLinking: false,
-    },
-  });
+  try {
+    await app.register(swaggerUi, {
+      routePrefix: '/docs',
+      uiConfig: {
+        docExpansion: 'list',
+        deepLinking: false,
+      },
+    });
+  } catch (err) {
+    console.warn('Swagger UI static assets unavailable in serverless bundle:', err);
+  }
 
   app.setErrorHandler((err, _req, reply) => {
     if (err instanceof ApiError) {
@@ -318,12 +322,13 @@ export async function configureApp(app: FastifyInstance): Promise<{ app: Fastify
     }
   );
 
-  const heartbeatTimer = setInterval(() => hub.heartbeat(), 15_000);
-  heartbeatTimer.unref?.();
-
-  app.addHook('onClose', async () => {
-    clearInterval(heartbeatTimer);
-  });
+  if (!process.env.VERCEL) {
+    const heartbeatTimer = setInterval(() => hub.heartbeat(), 15_000);
+    heartbeatTimer.unref?.();
+    app.addHook('onClose', async () => {
+      clearInterval(heartbeatTimer);
+    });
+  }
 
   return { app, store, hub };
 }
