@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { buildApp, type AppContext } from './app.js';
+import { buildApp, type AppContext } from './build-app.js';
 import { signWebhookPayload } from './adapters/payment.js';
 import { BRANCH_DTLA_ID } from './store/seed-data.js';
 

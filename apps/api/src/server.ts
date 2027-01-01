@@ -1,4 +1,4 @@
-import { buildApp } from './app.js';
+import { buildApp } from './build-app.js';
 
 const PORT = Number(process.env.PORT || 4000);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -13,3 +13,5 @@ try {
   console.error('Failed to start RoastFlow API:', err);
   process.exit(1);
 }
+
+export default app;
